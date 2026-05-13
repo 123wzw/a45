@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package shortlink;
+
+option go_package = "shortlink/proto;proto";
+
+service ShortLinkService {
+  rpc CreateShortLink (CreateShortLinkRequest) returns (CreateShortLinkResponse) {}
+  rpc GetLongLink (GetLongLinkRequest) returns (GetLongLinkResponse) {}
+  rpc GetLinkStats (GetLinkStatsRequest) returns (GetLinkStatsResponse) {}
+}
+
+message CreateShortLinkRequest {
+  string long_link = 1;
+}
+
+message CreateShortLinkResponse {
+  string short_id = 1;
+}
+
+message GetLongLinkRequest {
+  string short_id = 1;
+}
+
+message GetLongLinkResponse {
+  string long_link = 1;
+}
+
+message GetLinkStatsRequest {
+  string short_id = 1;
+}
+
+message GetLinkStatsResponse {
+  string short_id = 1;
+  int64 visit_count = 2;
+  string long_link = 3;
+}
